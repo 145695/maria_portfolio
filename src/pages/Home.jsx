@@ -1,76 +1,81 @@
-import PixelBlast from '../components/backround';
-import { useState, useEffect } from 'react';
-import { Navbar } from '../components/Navbar';
-import { Footer } from '../components/Footer';
-import { HeroSection } from '../components/HeroSection';
-import { AboutSection } from '../components/AboutSection';
-import { SkillsSection } from '../components/SkillsSection';
-import { ProjectsSection , TeachingSection } from '../components/ProjectsSection';
-import { ContactSection } from '../components/ContactSection';
+import { useEffect, useState } from "react";
+import { Navbar } from "../components/Navbar";
+import { HeroSection } from "../components/HeroSection";
+import { ProjectsPaper } from "../components/ProjectsSection";
+import { ContactSection } from "../components/ContactSection";
+import { Footer } from "../components/Footer";
+
+/* navbar targets that live inside the notebook → spread index */
+const BOOK_PAGES = {
+  "#hero": 1,     // first page: maria's portfolio
+  "#about": 2,    // spread: card + about me
+  "#skills": 3,   // spread: my skills + my projects
+  "#projects": 3, // same spread (my projects is on the right)
+  "#teaching": 4, // spread: teaching cs + get in touch
+};
+
 export const Home = () => {
-  const [themeColors, setThemeColors] = useState({ background: '#efbfd7', pixel: '#070607' });
+  const [spread, setSpread] = useState(1);
+
+  /* follow OS theme */
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const applyTheme = () => {
-      document.documentElement.classList.toggle('dark', mq.matches);
+      document.documentElement.classList.toggle("dark", mq.matches);
     };
     applyTheme();
-    mq.addEventListener('change', applyTheme);
-    return () => mq.removeEventListener('change', applyTheme);
+    mq.addEventListener("change", applyTheme);
+    return () => mq.removeEventListener("change", applyTheme);
   }, []);
-  useEffect(() => {
-    const updateColors = () => {
-      const styles = getComputedStyle(document.documentElement);
-      setThemeColors({
-        background: styles.getPropertyValue('--background').trim(),
-        pixel: styles.getPropertyValue('--pixel').trim(),
-      });
-    };
-    updateColors();
 
-    const observer = new MutationObserver(updateColors);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    return () => observer.disconnect();
-  }, []);
+  const handleNavigate = (href) => {
+    if (href in BOOK_PAGES) {
+      /* flip the notebook to that page and bring the book into view */
+      setSpread(BOOK_PAGES[href]);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    /* #contacts stays as it is → scroll to the section below */
+    const el = document.querySelector(href);
+    el?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-      <div style={{ position: 'fixed', inset: 0  }}>
-        <PixelBlast
-          variant="square"
-          pixelSize={4}
-          color={themeColors.pixel}
-          backgroundColor={themeColors.background}
-          patternScale={2}
-          patternDensity={1}
-          pixelSizeJitter={0}
-          enableRipples
-          rippleSpeed={0.4}
-          rippleThickness={0.12}
-          rippleIntensityScale={1.5}
-          liquid={false}
-          liquidStrength={0.12}
-          liquidRadius={1.2}
-          liquidWobbleSpeed={5}
-          speed={0.5}
-          edgeFade={0.25}
-          transparent={false}
-        />
+      <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+        <Navbar onNavigate={handleNavigate} />
+
+        <main className="relative z-10">
+          {/* the notebook — spreads 1..5 */}
+          <HeroSection spread={spread} onSpreadChange={setSpread} />
+
+          {/* scroll 1: falling projects paper (details) */}
+          <ProjectsPaper />
+
+          {/* scroll 2: contact letter */}
+          <section
+              id="contacts"
+              className="relative z-10 flex min-h-screen snap-start flex-col items-center justify-center px-4 py-20"
+          >
+            <div className="paper-card paper-lines relative w-[94vw] max-w-[900px] px-6 py-8 sm:px-10 sm:py-10">
+              <span className="absolute -top-2.5 left-1/2 h-6 w-20 -translate-x-1/2 rotate-[-2deg] bg-white/60 shadow-sm backdrop-blur-[1px]" />
+
+              <div className="mb-2 flex items-baseline justify-between">
+              <span className="font-script text-2xl leading-none text-ink-soft sm:text-3xl">
+                get in touch
+              </span>
+                <span className="text-xs tabular-nums text-ink-soft/60">
+                one last note
+              </span>
+              </div>
+
+              <ContactSection />
+            </div>
+          </section>
+
+          {/* scroll 3: credits + back to top */}
+          <Footer />
+        </main>
       </div>
-      {/* navbar */}
-      <Navbar style={{ zIndex: 1 }}>
-      </Navbar>
-      {/* main content */}
-      <main style={{ position: 'relative', zIndex: 10, pointerEvents: 'none' }}>
-        <HeroSection style={{ zIndex: 1 }} />
-        <AboutSection style={{ zIndex: 1 }} />
-        <SkillsSection style={{ zIndex: 1 }} />
-        <ProjectsSection style={{ zIndex: 1 }} />
-        <TeachingSection style={{ zIndex: 1 }} />
-        <ContactSection style={{ zIndex: 1 }} />
-      </main>
-        {/* footer */}
-    <Footer style={{ zIndex: 1 }} />
-    </div>
   );
 };

@@ -1,0 +1,12 @@
+.stick-on{--p:1;display:grid}
+.stick-on > *{
+    opacity:calc(var(--p) * 2);
+    translate:0 calc((1 - var(--p)) * -50px);
+    scale:calc(1 + (1 - var(--p)) * .08);
+    rotate:calc((1 - var(--p)) * -5deg);
+}
+/* the tape presses down at the very end */
+.stick-on .stick-tape{
+    opacity:calc((var(--p) - .85) * 7);
+    scale:calc(1 + (1 - var(--p)) * 2);
+}

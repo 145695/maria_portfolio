@@ -1,0 +1,24 @@
+.ps-stack{position:relative;width:min(88vw,720px);height:clamp(380px,66vh,760px)}
+.ps-sheet{
+    position:absolute;inset:0;box-sizing:border-box;
+    display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+    padding:clamp(1.5rem,5vw,3.5rem);border-radius:6px;
+    color:var(--ink);text-align:center;
+    background:repeating-linear-gradient(to bottom,transparent 0 35px,var(--paper-line) 35px 36px),var(--paper);
+    box-shadow:0 14px 30px -12px rgba(25,40,65,.45);
+    transition:transform .28s ease,opacity .28s ease;
+    user-select:none;-webkit-user-select:none;touch-action:pan-y;
+}
+.ps-top{cursor:grab}
+.ps-drag{cursor:grabbing;transition:none}
+.ps-title{margin:0;font:400 clamp(1.8rem,5.5vw,3.2rem)/1.1 'Chewy',cursive}
+.ps-text{margin:0;flex:1;min-height:0;overflow-y:auto;font-size:clamp(1rem,2.6vw,1.5rem);line-height:36px}
+.ps-links{display:flex;gap:2.5rem;font-size:clamp(1rem,2.4vw,1.35rem);text-decoration:underline}
+.ps-count{margin:.6rem 0 0;font-size:1.2rem}
+@media (prefers-reduced-motion:reduce){.ps-sheet{transition:none}}
+.ps-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:2.5rem}
+.ps-dot{width:.5rem;height:.5rem;border-radius:99px;background:var(--foreground);opacity:.25;transition:width .3s,opacity .3s}
+.ps-dot-on{width:1.5rem;background:var(--primary);opacity:1}
+/* gentler snapping, so the page doesn't yank the paper into place */
+@media (min-width:768px){html{scroll-snap-type:y proximity}}
+@media (max-height:600px){html{scroll-snap-type:none}}
