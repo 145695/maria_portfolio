@@ -842,3 +842,18 @@
 .nb-stage {
     width: min(96vw, 900px, calc((100vh - var(--nav-h)) * 1.3));
 }
+/* cover contents scale with the cover, not the screen */
+.nb-cover-face.front { container-type: inline-size; }
+
+.nb-cover-kicker      { font-size: 4cqw; }
+.nb-cover-title b     { font-size: 11cqw; }
+.nb-cover-title small { font-size: 6.5cqw; }
+
+.nb-sticker-badge { width: 14cqw; height: 14cqw; font-size: 4.5cqw; }
+.sticker-code     { width: 11cqw; height: 11cqw; font-size: 4.2cqw; }
+.sticker-coffee   { width: 10.5cqw; height: 10.5cqw; }
+.sticker-bug      { font-size: 2.8cqw; }
+.sticker-tag      { font-size: 3.4cqw; }
+.sticker-star,
+.sticker-love,
+.sticker-flower   { width: 5.5cqw; height: 5.5cqw; }
