@@ -126,7 +126,7 @@ const buildPages = (firstPage) => [
     </>,
 
     /* p2 — about me */
-    <Titled title="about me">
+    <Titled title="About me">
         <AboutSection />
     </Titled>,
 
@@ -308,13 +308,13 @@ export const HeroSection = ({ spread, onSpreadChange }) => {
 
         clearTimers();
         lastCloseRef.current = Date.now();
-
         setClosedBack(true);
 
         timersRef.current.push(
             setTimeout(() => {
                 setFlippingOver(true);
 
+                // swap to the front cover while the book is edge-on
                 timersRef.current.push(
                     setTimeout(() => {
                         setResetting(true);
@@ -323,12 +323,17 @@ export const HeroSection = ({ spread, onSpreadChange }) => {
                         setSettled(false);
                         applySpread(0);
                         flipRef.current?.turnToPage(0);
-                        timersRef.current.push(setTimeout(() => setResetting(false), 70));
-                    }, 330)
+                    }, 350)
                 );
 
-                timersRef.current.push(setTimeout(() => setFlippingOver(false), 720));
-            }, 1080)
+                // restore transitions only after the flip has finished
+                timersRef.current.push(
+                    setTimeout(() => {
+                        setFlippingOver(false);
+                        setResetting(false);
+                    }, 720)
+                );
+            }, 950)
         );
     }, [open, settled, closedBack, flippingOver, applySpread]);
 

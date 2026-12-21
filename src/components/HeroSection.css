@@ -857,3 +857,14 @@
 .sticker-star,
 .sticker-love,
 .sticker-flower   { width: 5.5cqw; height: 5.5cqw; }
+.nb-book.flipping-over {
+    transition: none !important;
+    animation: nb-flip-over .7s linear both;
+}
+
+@keyframes nb-flip-over {
+    0%     { transform: translateX(25%) rotateY(0deg);  animation-timing-function: cubic-bezier(.45,0,1,1); }
+    50%    { transform: translateX(0) rotateY(90deg); }
+    50.01% { transform: translateX(0) rotateY(-90deg);  animation-timing-function: cubic-bezier(0,0,.55,1); }
+    100%   { transform: translateX(-25%) rotateY(0deg); }
+}
