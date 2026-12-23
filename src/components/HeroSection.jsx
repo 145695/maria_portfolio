@@ -116,13 +116,44 @@ const buildPages = (firstPage) => [
                 <span>loves coding</span>
             </div>
         </div>
-        <button
-            type="button"
-            className="nb-pill nb-push"
-            onClick={() => scrollToId("contact")}
+
+        <div
+            style={{
+                display: "flex",
+                flexWrap: "wrap",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "1.1cqw",
+                marginTop: "4.5cqh",
+            }}
+            onPointerDown={(e) => e.stopPropagation()}
+            onPointerUp={(e) => e.stopPropagation()}
+            onClick={(e) => e.stopPropagation()}
         >
-            get in touch ›
-        </button>
+            <button
+                type="button"
+                className="nb-pill"
+                style={{
+                    fontSize: "clamp(12px, 3.1cqw, 16px)",
+                    padding: "0.7em 1.35em",
+                }}
+                onClick={() => scrollToId("contact")}
+            >
+                get in touch ›
+            </button>
+
+            <a
+                href="/Maria-Boukhelfa-CV.pdf"
+                download="Maria-Boukhelfa-CV.pdf"
+                className="nb-pill"
+                style={{
+                    fontSize: "clamp(12px, 3.1cqw, 16px)",
+                    padding: "0.7em 1.35em",
+                }}
+            >
+                download cv ↓
+            </a>
+        </div>
     </>,
 
     /* p2 — about me */
@@ -187,10 +218,6 @@ const buildPages = (firstPage) => [
             className="nb-push"
             style={{ display: "flex", flexDirection: "column", gap: "0.6em" }}
         >
-
-            <button type="button" className="nb-pill" onClick={firstPage}>
-                ‹ first page
-            </button>
         </div>
     </>,
 ];
